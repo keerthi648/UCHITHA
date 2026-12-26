@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Uchitha is a 100% free community thrift and donation platform across Andhra Pradesh and Telangana. Share and request books, clothes, kitchenware, and everyday essentials." />
+  <title>Uchitha — Free Community Giving Across AP &amp; Telangana</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M32 38c-7-5-11-9.5-11-14.5 0-3.5 2.7-6 6-6 2.1 0 4 1.1 5 2.8 1-1.7 2.9-2.8 5-2.8 3.3 0 6 2.5 6 6 0 5-4 9.5-11 14.5z' fill='%23F59E0B'/%3E%3Cpath d='M33 17c1-5 5-8 10-8-1 5-5 8-10 8z' fill='%230F766E'/%3E%3Cpath d='M12 31c2 9 7 15 16 17v4h-6c-8-3-12-10-12-21h2zm40 0c-2 9-7 15-16 17v4h6c8-3 12-10 12-21h-2z' fill='%230F766E'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            cream: '#FAF8F5',
+            tealbrand: { 50: '#F0FDFA', 100: '#CCFBF1', 600: '#0D9488', 700: '#0F766E', 800: '#115E59', 900: '#134E4A' },
+            amberbrand: { 50: '#FFFBEB', 100: '#FEF3C7', 500: '#F59E0B', 600: '#D97706' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .item-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .item-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -10px rgba(15, 118, 110, 0.16); }
+    .modal-scroll::-webkit-scrollbar { width: 6px; }
+    .modal-scroll::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-tealbrand-100 selection:text-tealbrand-900">
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 gap-4">
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-white border border-tealbrand-100 flex items-center justify-center shadow-sm overflow-hidden p-1">
+            <img src="logo.png" alt="Uchitha logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <svg class="hidden w-9 h-9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 39c-7.5-5.2-11.5-9.8-11.5-15 0-3.7 2.8-6.2 6.2-6.2 2.2 0 4.2 1.2 5.3 3 1.1-1.8 3.1-3 5.3-3 3.4 0 6.2 2.5 6.2 6.2 0 5.2-4 9.8-11.5 15z" fill="#F59E0B"/>
+              <path d="M32.5 18c.8-5.5 5.2-8.8 10.5-8.5-.8 5.5-5.2 8.8-10.5 8.5z" fill="#0F766E"/>
+              <path d="M10 31c1.8 9.8 7.2 16 17 18.2V54h-5.8c-8.5-3.2-13.2-10.6-13.2-23h2zm44 0c-1.8 9.8-7.2 16-17 18.2V54h5.8c8.5-3.2 13.2-10.6 13.2-23h-2z" fill="#0F766E"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-xl font-extrabold tracking-tight text-tealbrand-900">Uchitha</span>
+            <span class="hidden sm:block text-xs font-medium text-amberbrand-600">Andhra Pradesh &amp; Telangana</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#home" class="hover:text-tealbrand-700 transition">Home</a>
+          <a href="#browse" class="hover:text-tealbrand-700 transition">Browse Items</a>
+          <a href="#how-it-works" class="hover:text-tealbrand-700 transition">How It Works</a>
+          <a href="#reviews" class="hover:text-tealbrand-700 transition">Reviews</a>
+          <a href="#about" class="hover:text-tealbrand-700 transition">About</a>
+          <a href="#terms" class="hover:text-tealbrand-700 transition">Terms</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="authSignedOut" class="flex items-center gap-2">
+            <button type="button" onclick="openAuthModal('signin')" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-tealbrand-800 hover:text-tealbrand-900 bg-tealbrand-50 hover:bg-tealbrand-100 border border-tealbrand-100 px-3.5 py-2.5 rounded-xl transition cursor-pointer">Sign In</button>
+          </div>
+          <div id="authSignedIn" class="hidden flex items-center gap-2">
+            <button type="button" onclick="openAccountModal()" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
+              <span id="headerUserAvatar" class="w-6 h-6 rounded-full bg-amberbrand-500 text-slate-900 flex items-center justify-center text-xs font-extrabold">U</span>
+              <span id="headerUserName" class="max-w-[90px] truncate hidden sm:inline">Member</span>
+            </button>
+            <button type="button" onclick="handleSignOut()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-2 rounded-xl hover:bg-rose-50 transition cursor-pointer">Sign Out</button>
+          </div>
+          <button type="button" onclick="openDonateModal()" class="inline-flex items-center gap-1.5 bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+            <span class="hidden sm:inline">Donate an Item</span>
+            <span class="sm:hidden">Donate</span>
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition">☰</button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 flex flex-col gap-1 text-sm font-medium text-slate-700">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-tealbrand-50">Home</a>
+        <a href="#browse" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-tealbrand-50">Browse Items</a>
+        <a href="#how-it-works" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-tealbrand-50">How It Works</a>
+        <a href="#reviews" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-tealbrand-50">Reviews &amp; Ratings</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-tealbrand-50">About</a>
+        <a href="#terms" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-tealbrand-50">Terms &amp; Conditions</a>
+        <button id="mobileAuthBtn" type="button" onclick="openAuthModal('signin'); closeMobileMenu();" class="text-left px-3 py-2.5 rounded-xl text-tealbrand-700 font-semibold hover:bg-tealbrand-50">Sign In / Create Account</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-tealbrand-900 via-tealbrand-800 to-tealbrand-700 text-white">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="max-w-3xl mx-auto text-center space-y-6">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold">
+          Andhra Pradesh &amp; Telangana • 100% Free • Zero Scams
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Give away what you don’t need. Help a neighbor for <span class="text-amber-300">free</span>.
+        </h1>
+        <p class="text-sm sm:text-lg text-teal-100 leading-relaxed max-w-2xl mx-auto">
+          Across <strong>Andhra Pradesh &amp; Telangana</strong>, <strong>Uchitha</strong> connects donors with neighbors who need books, clothes, kitchenware, and essentials—for free.
+        </p>
+        <form onsubmit="handleHeroSearch(event)" class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2.5 bg-white p-2 rounded-2xl shadow-xl">
+          <input id="heroSearchInput" type="text" placeholder="Search books, rice cooker, clothes, or city..." class="flex-1 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none" />
+          <button type="submit" class="bg-amberbrand-500 hover:bg-amberbrand-600 text-slate-900 font-bold text-sm px-6 py-3 rounded-xl transition cursor-pointer">Find Free Items</button>
+        </form>
+        <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto pt-4">
+          <div class="bg-white/10 border border-white/15 rounded-2xl py-3 px-2"><p id="statTotalItems" class="text-xl sm:text-2xl font-extrabold">0</p><p class="text-xs text-teal-100">Available Items</p></div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl py-3 px-2"><p id="statAvgRating" class="text-xl sm:text-2xl font-extrabold text-amber-300">4.8 ★</p><p class="text-xs text-teal-100">Community Rating</p></div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl py-3 px-2"><p class="text-xl sm:text-2xl font-extrabold">₹0</p><p class="text-xs text-teal-100">Always Free</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="browse" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-700">Available Now</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Browse Free Items</h2>
+      </div>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+        <select id="stateFilter" onchange="applyFilters()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700">
+          <option value="All">All States (AP &amp; TS)</option>
+          <option value="Andhra Pradesh">Andhra Pradesh</option>
+          <option value="Telangana">Telangana</option>
+        </select>
+        <select id="statusFilter" onchange="applyFilters()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-700">
+          <option value="All">All Statuses</option>
+          <option value="available">Available Only</option>
+          <option value="claimed">Given / Claimed</option>
+        </select>
+        <div class="flex items-center gap-2 sm:w-64">
+          <input id="gridSearchInput" oninput="applyFilters()" type="text" placeholder="Item, city or district..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
+          <button type="button" onclick="resetFilters()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Reset</button>
+        </div>
+      </div>
+    </div>
+    <div id="categoryFilters" class="flex flex-wrap gap-2 mb-8"></div>
+    <div id="itemsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-800">No matching items found</h3>
+      <button type="button" onclick="resetFilters()" class="mt-4 bg-tealbrand-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer">Show All Items</button>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-7"><h3 class="text-lg font-bold mb-2">1. Post with a Photo</h3><p class="text-sm text-slate-600">Sign in, add a photo, select AP or Telangana, and enter a +91 WhatsApp number.</p></div>
+      <div class="bg-white rounded-3xl border border-slate-200 p-7"><h3 class="text-lg font-bold mb-2">2. Meet in Public</h3><p class="text-sm text-slate-600">Coordinate pickup safely in a busy public spot with zero payment.</p></div>
+      <div class="bg-white rounded-3xl border border-slate-200 p-7"><h3 class="text-lg font-bold mb-2">3. Mark Given / Claimed</h3><p class="text-sm text-slate-600">Toggle status once claimed so neighbors know it is taken.</p></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-slate-100">
+        <div><h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Reviews &amp; Ratings</h2><p id="reviewsTotalCount" class="text-xs text-slate-500 mt-1">Based on 4 reviews</p></div>
+        <div class="flex items-center gap-4">
+          <span id="reviewsAvgScore" class="text-2xl font-extrabold text-slate-900">4.8</span>
+          <button type="button" onclick="openReviewModal()" class="bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-sm font-semibold px-5 py-3 rounded-xl cursor-pointer">Write a Review</button>
+        </div>
+      </div>
+      <div id="reviewsGrid" class="grid md:grid-cols-2 gap-5 pt-8"></div>
+    </div>
+  </section>
+
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+    <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-10">
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-2">About Uchitha</h2>
+      <p class="text-sm sm:text-base text-slate-600">Founded by <strong>Keerthi Uriti</strong> to keep useful items circulating freely across Andhra Pradesh and Telangana with zero scams or reselling.</p>
+    </div>
+  </section>
+
+  <section id="terms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div><h2 class="text-2xl font-extrabold text-slate-900">Terms &amp; Conditions</h2><p class="text-sm text-slate-600 mt-1">100% free items only. No selling, scams, hoarding, or unsafe goods.</p></div>
+      <button type="button" onclick="openReportModal('')" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold px-5 py-3 rounded-xl cursor-pointer">Report a Scam / Misuse</button>
+    </div>
+  </section>
+
+  <footer class="bg-tealbrand-900 text-teal-100 py-8 text-center text-xs">
+    <p>&copy; <span id="currentYear">2026</span> Uchitha Community • Andhra Pradesh &amp; Telangana</p>
+  </footer>
+
+  <!-- Modals -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-tealbrand-900 text-white">
+        <h3 id="authModalTitle" class="text-lg font-bold">Sign In to Uchitha</h3>
+        <button type="button" onclick="closeModal('authModal')" class="cursor-pointer">✕</button>
+      </div>
+      <div class="p-6">
+        <div class="flex bg-slate-100 p-1 rounded-xl mb-5">
+          <button id="tabSignIn" type="button" onclick="switchAuthTab('signin')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-tealbrand-800 cursor-pointer">Sign In</button>
+          <button id="tabSignUp" type="button" onclick="switchAuthTab('signup')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 cursor-pointer">Create Account</button>
+        </div>
+        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="authNameWrap" class="hidden"><label class="block text-xs font-semibold mb-1">Full Name *</label><input id="authName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Email *</label><input id="authEmail" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Password *</label><input id="authPassword" type="password" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" /></div>
+          <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-tealbrand-700 text-white cursor-pointer">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="accountModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-tealbrand-900 text-white"><h3 class="text-lg font-bold">My Account</h3><button type="button" onclick="closeModal('accountModal')" class="cursor-pointer">✕</button></div>
+      <div class="p-6 space-y-4">
+        <p id="profileName" class="text-base font-extrabold">Member</p>
+        <p id="profileEmail" class="text-xs text-slate-500">member@example.com</p>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="p-3 rounded-2xl bg-slate-50"><p id="profileDonationsCount" class="text-xl font-extrabold text-tealbrand-800">0</p><p class="text-xs">Donations</p></div>
+          <div class="p-3 rounded-2xl bg-slate-50"><p id="profileReviewsCount" class="text-xl font-extrabold text-amber-600">0</p><p class="text-xs">Reviews</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-tealbrand-900 text-white"><h3 class="text-lg font-bold">Write a Review</h3><button type="button" onclick="closeModal('reviewModal')" class="cursor-pointer">✕</button></div>
+      <form id="reviewForm" onsubmit="handleReviewSubmit(event)" class="p-6 space-y-4">
+        <div id="starPicker" class="flex gap-1 text-3xl">
+          <button type="button" onclick="setRating(1)" class="star-btn text-amber-400 cursor-pointer">★</button>
+          <button type="button" onclick="setRating(2)" class="star-btn text-amber-400 cursor-pointer">★</button>
+          <button type="button" onclick="setRating(3)" class="star-btn text-amber-400 cursor-pointer">★</button>
+          <button type="button" onclick="setRating(4)" class="star-btn text-amber-400 cursor-pointer">★</button>
+          <button type="button" onclick="setRating(5)" class="star-btn text-amber-400 cursor-pointer">★</button>
+        </div>
+        <input id="reviewAuthor" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <textarea id="reviewText" rows="3" required placeholder="Your review..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-tealbrand-700 text-white cursor-pointer">Post Review</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="donateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-tealbrand-900 text-white"><h3 class="text-lg font-bold">Donate an Item for Free</h3><button type="button" onclick="closeModal('donateModal')" class="cursor-pointer">✕</button></div>
+      <form id="donateForm" onsubmit="handleDonateSubmit(event)" class="p-6 space-y-4 overflow-y-auto modal-scroll">
+        <input id="donateTitle" type="text" required placeholder="Item title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="flex items-center gap-3">
+          <label class="flex-1 flex items-center justify-center px-4 py-3 rounded-xl border-2 border-dashed border-tealbrand-600/40 bg-tealbrand-50 text-xs font-semibold text-tealbrand-800 cursor-pointer">
+            <span id="photoLabel">Choose Photo</span>
+            <input id="donatePhoto" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+          </label>
+          <div id="photoPreviewWrap" class="hidden relative w-16 h-16 rounded-xl overflow-hidden border">
+            <img id="photoPreview" src="" alt="Preview" class="w-full h-full object-cover" />
+            <button type="button" onclick="clearPhoto()" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-black/70 text-white text-[10px]">✕</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="donateCategory" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option>Books &amp; Study</option><option>Kids &amp; Toys</option><option>Clothes</option><option>Kitchen &amp; Home</option><option>Electronics</option><option>Essentials</option></select>
+          <select id="donateCondition" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option>Like New</option><option>Good</option><option>Gently Used</option></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="donateState" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="Andhra Pradesh">Andhra Pradesh</option><option value="Telangana">Telangana</option></select>
+          <input id="donateLocation" type="text" required placeholder="Town / District" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="donateDonor" type="text" required placeholder="Your name" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <div class="flex rounded-xl border border-slate-200 overflow-hidden">
+            <span class="px-3 flex items-center bg-slate-100 text-sm font-semibold border-r">+91</span>
+            <input id="donateWhatsApp" type="tel" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full px-3 py-2.5 text-sm focus:outline-none" />
+          </div>
+        </div>
+        <textarea id="donateDesc" rows="3" required placeholder="Description &amp; pickup details" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <label class="flex items-start gap-2 text-xs"><input type="checkbox" required class="mt-0.5" /><span>Confirm 100% free and safe.</span></label>
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-tealbrand-700 text-white cursor-pointer">Post Free Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="requestModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-tealbrand-800 text-white"><h3 class="text-lg font-bold">Request Free Item</h3><button type="button" onclick="closeModal('requestModal')" class="cursor-pointer">✕</button></div>
+      <form id="requestForm" onsubmit="handleRequestSubmit(event)" class="p-6 space-y-4">
+        <p id="requestItemTitle" class="text-xs font-semibold text-tealbrand-800"></p>
+        <input id="reqName" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div class="flex rounded-xl border border-slate-200 overflow-hidden">
+          <span class="px-3 flex items-center bg-slate-100 text-sm font-semibold border-r">+91</span>
+          <input id="reqContact" type="tel" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full px-3 py-2.5 text-sm focus:outline-none" />
+        </div>
+        <textarea id="reqMessage" rows="3" required placeholder="Message to donor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-tealbrand-700 text-white cursor-pointer">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-rose-700 text-white"><h3 class="text-lg font-bold">Report a Scam / Misuse</h3><button type="button" onclick="closeModal('reportModal')" class="cursor-pointer">✕</button></div>
+      <form id="reportForm" onsubmit="handleReportSubmit(event)" class="p-6 space-y-4">
+        <input id="reportTarget" type="text" placeholder="Item title or user" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <textarea id="reportDetails" rows="3" required placeholder="Details..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-rose-600 text-white cursor-pointer">Submit Report</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = ['All', 'Books & Study', 'Kids & Toys', 'Clothes', 'Kitchen & Home', 'Electronics', 'Essentials'];
+    const CATEGORY_META = {
+      'Books & Study': { icon: '📚', bg: 'bg-teal-50', badge: 'bg-teal-100 text-teal-800' },
+      'Kids & Toys': { icon: '🧸', bg: 'bg-amber-50', badge: 'bg-amber-100 text-amber-800' },
+      'Clothes': { icon: '👕', bg: 'bg-sky-50', badge: 'bg-sky-100 text-sky-800' },
+      'Kitchen & Home': { icon: '🍳', bg: 'bg-orange-50', badge: 'bg-orange-100 text-orange-800' },
+      'Electronics': { icon: '💻', bg: 'bg-indigo-50', badge: 'bg-indigo-100 text-indigo-800' },
+      'Essentials': { icon: '🧴', bg: 'bg-emerald-50', badge: 'bg-emerald-100 text-emerald-800' }
+    };
+    let items = [
+      { id: 1, title: 'Engineering & Coding Study Books (Set of 4)', category: 'Books & Study', condition: 'Good', state: 'Andhra Pradesh', location: 'Parvathipuram Manyam', donor: 'Ananya R.', status: 'available', photo: '', description: 'Clean textbooks for college students.' },
+      { id: 2, title: 'Stainless Steel Electric Rice Cooker', category: 'Kitchen & Home', condition: 'Gently Used', state: 'Telangana', location: 'Hyderabad', donor: 'Suresh M.', status: 'available', photo: '', description: 'Working perfectly with inner pot.' },
+      { id: 3, title: 'School Backpack & Notebooks', category: 'Essentials', condition: 'Like New', state: 'Andhra Pradesh', location: 'Vijayawada', donor: 'Prakash N.', status: 'claimed', photo: '', description: 'Already given to a student.' }
+    ];
+    let reviews = [
+      { id: 1, author: 'Swathi K.', rating: 5, date: 'Dec 2026', text: 'Super helpful and completely free!' },
+      { id: 2, author: 'Mahesh B.', rating: 5, date: 'Dec 2026', text: 'Easy pickup in Hyderabad.' }
+    ];
+    let activeCategory = 'All', authMode = 'signin', selectedRating = 5, currentUser = null, uploadedPhotoData = '', pendingDonateAfterAuth = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      try {
+        const u = localStorage.getItem('uchitha_user'); if (u) currentUser = JSON.parse(u);
+        const r = localStorage.getItem('uchitha_reviews'); if (r) reviews = JSON.parse(r);
+        const i = localStorage.getItem('uchitha_items'); if (i) items = JSON.parse(i);
+      } catch (e) {}
+      updateAuthUI(); renderCategoryFilters(); applyFilters(); renderReviews();
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMobileMenu));
+    });
+
+    function closeMobileMenu() { document.getElementById('mobileMenu').classList.add('hidden'); }
+    function handlePhotoSelected(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 800, w = Math.min(img.width, maxW), h = Math.round((img.height * w) / img.width);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          uploadedPhotoData = c.toDataURL('image/jpeg', 0.72);
+          document.getElementById('photoPreview').src = uploadedPhotoData;
+          document.getElementById('photoPreviewWrap').classList.remove('hidden');
+          document.getElementById('photoLabel').textContent = 'Photo Ready';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearPhoto() { uploadedPhotoData = ''; document.getElementById('donatePhoto').value = ''; document.getElementById('photoPreviewWrap').classList.add('hidden'); document.getElementById('photoLabel').textContent = 'Choose Photo'; }
+    function openAuthModal(mode = 'signin') { switchAuthTab(mode); document.getElementById('authModal').classList.remove('hidden'); }
+    function switchAuthTab(mode) {
+      authMode = mode; const isSignUp = mode === 'signup';
+      document.getElementById('authModalTitle').textContent = isSignUp ? 'Create Free Account' : 'Sign In to Uchitha';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isSignUp);
+      document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Create Account' : 'Sign In';
+    }
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const name = (document.getElementById('authName').value.trim() || email.split('@')[0]);
+      currentUser = { name, email, donations: currentUser?.donations || 0, reviews: currentUser?.reviews || 0 };
+      try { localStorage.setItem('uchitha_user', JSON.stringify(currentUser)); } catch (err) {}
+      updateAuthUI(); closeModal('authModal'); showToast(`Signed in as ${name}`, 'success');
+      if (pendingDonateAfterAuth) { pendingDonateAfterAuth = false; openDonateModal(); }
+    }
+    function handleSignOut() { currentUser = null; try { localStorage.removeItem('uchitha_user'); } catch (err) {} updateAuthUI(); }
+    function updateAuthUI() {
+      const out = document.getElementById('authSignedOut'), inn = document.getElementById('authSignedIn');
+      if (currentUser) {
+        out.classList.add('hidden'); inn.classList.remove('hidden');
+        document.getElementById('headerUserAvatar').textContent = currentUser.name[0].toUpperCase();
+        document.getElementById('headerUserName').textContent = currentUser.name;
+      } else { out.classList.remove('hidden'); inn.classList.add('hidden'); }
+    }
+    function openAccountModal() {
+      if (!currentUser) return openAuthModal('signin');
+      document.getElementById('profileName').textContent = currentUser.name;
+      document.getElementById('profileEmail').textContent = currentUser.email;
+      document.getElementById('profileDonationsCount').textContent = currentUser.donations || 0;
+      document.getElementById('profileReviewsCount').textContent = currentUser.reviews || 0;
+      document.getElementById('accountModal').classList.remove('hidden');
+    }
+    function openReviewModal() { if (currentUser) document.getElementById('reviewAuthor').value = currentUser.name; setRating(5); document.getElementById('reviewModal').classList.remove('hidden'); }
+    function setRating(v) { selectedRating = v; document.querySelectorAll('#starPicker .star-btn').forEach((b, i) => b.className = i < v ? 'star-btn text-amber-400 cursor-pointer' : 'star-btn text-slate-300 cursor-pointer'); }
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      reviews.unshift({ id: Date.now(), author: document.getElementById('reviewAuthor').value.trim(), rating: selectedRating, date: 'Dec 2026', text: document.getElementById('reviewText').value.trim() });
+      try { localStorage.setItem('uchitha_reviews', JSON.stringify(reviews)); } catch (err) {}
+      renderReviews(); e.target.reset(); closeModal('reviewModal'); showToast('Review posted!', 'success');
+    }
+    function renderReviews() {
+      const avg = reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : '0.0';
+      document.getElementById('reviewsAvgScore').textContent = avg;
+      document.getElementById('statAvgRating').textContent = `${avg} ★`;
+      document.getElementById('reviewsTotalCount').textContent = `Based on ${reviews.length} reviews`;
+      document.getElementById('reviewsGrid').innerHTML = reviews.map(r => `<div class="p-5 rounded-2xl bg-cream border border-slate-200"><div class="flex justify-between text-sm font-bold"><span>${escapeHtml(r.author)}</span><span class="text-xs text-slate-500">${escapeHtml(r.date)}</span></div><div class="text-amber-500">${'★'.repeat(r.rating)}</div><p class="text-sm text-slate-600 mt-1">${escapeHtml(r.text)}</p></div>`).join('');
+    }
+    function renderCategoryFilters() {
+      document.getElementById('categoryFilters').innerHTML = CATEGORIES.map(cat => `<button type="button" onclick="selectCategory('${escapeAttr(cat)}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border cursor-pointer ${cat === activeCategory ? 'bg-tealbrand-700 text-white border-tealbrand-700' : 'bg-white text-slate-700 border-slate-200'}">${cat}</button>`).join('');
+    }
+    function selectCategory(cat) { activeCategory = cat; renderCategoryFilters(); applyFilters(); }
+    function handleHeroSearch(e) { e.preventDefault(); document.getElementById('gridSearchInput').value = document.getElementById('heroSearchInput').value.trim(); applyFilters(); document.getElementById('browse').scrollIntoView({ behavior: 'smooth' }); }
+    function resetFilters() { activeCategory = 'All'; document.getElementById('stateFilter').value = 'All'; document.getElementById('statusFilter').value = 'All'; document.getElementById('gridSearchInput').value = ''; renderCategoryFilters(); applyFilters(); }
+    function toggleItemStatus(id) { const item = items.find(i => i.id === id); if (!item) return; item.status = item.status === 'claimed' ? 'available' : 'claimed'; try { localStorage.setItem('uchitha_items', JSON.stringify(items)); } catch (err) {} applyFilters(); }
+    function applyFilters() {
+      const q = document.getElementById('gridSearchInput').value.trim().toLowerCase(), st = document.getElementById('stateFilter').value, status = document.getElementById('statusFilter').value;
+      document.getElementById('statTotalItems').textContent = items.filter(i => i.status !== 'claimed').length;
+      const list = items.filter(i => (activeCategory === 'All' || i.category === activeCategory) && (st === 'All' || i.state === st) && (status === 'All' || i.status === status) && (!q || `${i.title} ${i.location} ${i.state} ${i.description}`.toLowerCase().includes(q)));
+      const grid = document.getElementById('itemsGrid'), empty = document.getElementById('emptyState');
+      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(item => {
+        const claimed = item.status === 'claimed', loc = `${item.location}, ${item.state}`, phone = normalizeIndiaPhone(item.whatsapp);
+        return `<article class="item-card bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col ${claimed ? 'opacity-75' : ''}">
+          <div class="relative h-48 bg-teal-50 flex items-center justify-center overflow-hidden">${item.photo ? `<img src="${item.photo}" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover" />` : `<span class="text-5xl">${CATEGORY_META[item.category]?.icon || '🎁'}</span>`}<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold ${claimed ? 'bg-slate-700 text-white' : 'bg-tealbrand-700 text-white'}">${claimed ? 'GIVEN / CLAIMED' : 'FREE'}</span></div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-base font-bold text-slate-900 ${claimed ? 'line-through text-slate-500' : ''}">${escapeHtml(item.title)}</h3>
+            <p class="text-xs text-slate-500 mt-1">${escapeHtml(loc)} • by ${escapeHtml(item.donor)}</p>
+            <p class="text-sm text-slate-600 mt-2 flex-1">${escapeHtml(item.description)}</p>
+            <div class="pt-3 mt-4 border-t border-slate-100 space-y-2">
+              ${!claimed && phone ? `<a href="https://wa.me/${phone}?text=${encodeURIComponent(`Hi ${item.donor}, is "${item.title}" still available on Uchitha?`)}" target="_blank" rel="noopener noreferrer" class="w-full block text-center bg-emerald-600 text-white text-xs font-semibold py-2.5 rounded-xl">WhatsApp (+91)</a>` : ''}
+              <div class="flex gap-2">
+                ${!claimed ? `<button type="button" onclick="openRequestModal('${escapeAttr(item.title)}')" class="flex-1 bg-tealbrand-700 text-white text-xs font-semibold py-2 rounded-xl cursor-pointer">Request</button>` : ''}
+                <button type="button" onclick="toggleItemStatus(${item.id})" class="flex-1 bg-amberbrand-50 text-amber-900 border border-amber-200 text-xs font-semibold py-2 rounded-xl cursor-pointer">${claimed ? 'Mark Available' : 'Mark Given / Claimed'}</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    function openDonateModal() { if (!currentUser) { pendingDonateAfterAuth = true; showToast('Please sign in first.', 'warning'); return openAuthModal('signup'); } document.getElementById('donateDonor').value = currentUser.name; document.getElementById('donateModal').classList.remove('hidden'); }
+    function openRequestModal(title) { document.getElementById('requestItemTitle').textContent = title; document.getElementById('requestModal').classList.remove('hidden'); }
+    function openReportModal(target) { document.getElementById('reportTarget').value = target || ''; document.getElementById('reportModal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function handleDonateSubmit(e) {
+      e.preventDefault();
+      const digits = document.getElementById('donateWhatsApp').value.replace(/\D/g, '');
+      if (!/^[6-9][0-9]{9}$/.test(digits)) return showToast('Enter a valid 10-digit Indian number.', 'warning');
+      items.unshift({ id: Date.now(), title: document.getElementById('donateTitle').value.trim(), category: document.getElementById('donateCategory').value, condition: document.getElementById('donateCondition').value, state: document.getElementById('donateState').value, location: document.getElementById('donateLocation').value.trim(), donor: document.getElementById('donateDonor').value.trim(), whatsapp: '91' + digits, photo: uploadedPhotoData || '', status: 'available', description: document.getElementById('donateDesc').value.trim() });
+      try { localStorage.setItem('uchitha_items', JSON.stringify(items)); } catch (err) {}
+      if (currentUser) { currentUser.donations = (currentUser.donations || 0) + 1; try { localStorage.setItem('uchitha_user', JSON.stringify(currentUser)); } catch (err) {} }
+      clearPhoto(); e.target.reset(); closeModal('donateModal'); applyFilters(); showToast('Listing posted!', 'success');
+    }
+    function handleRequestSubmit(e) { e.preventDefault(); e.target.reset(); closeModal('requestModal'); showToast('Request sent!', 'success'); }
+    function handleReportSubmit(e) { e.preventDefault(); e.target.reset(); closeModal('reportModal'); showToast('Report submitted.', 'warning'); }
+    function normalizeIndiaPhone(raw) { const d = (raw || '').replace(/\D/g, ''); return d.length === 10 && /^[6-9]/.test(d) ? '91' + d : (d.length === 12 && d.startsWith('91') ? d : ''); }
+    function showToast(msg, type = 'success') { const c = document.getElementById('toastContainer'), el = document.createElement('div'); el.className = `pointer-events-auto rounded-2xl px-4 py-3 text-xs font-semibold shadow-xl ${type === 'warning' ? 'bg-amber-900 text-amber-50' : 'bg-tealbrand-900 text-white'}`; el.textContent = msg; c.appendChild(el); setTimeout(() => el.remove(), 4000); }
+    function escapeHtml(str) { return String(str).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;'); }
+    function escapeAttr(str) { return String(str).replaceAll('\\', '\\\\').replaceAll("'", "\\'"); }
+  </script>
+</body>
+</html>
